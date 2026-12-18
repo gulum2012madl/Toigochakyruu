@@ -1,0 +1,356 @@
+
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Айдар ❤️ Гүлназ</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: Georgia, serif;
+  background: linear-gradient(135deg, #f9e6e9, #f8d5dc, #fff4e9);
+  color: #713d4d;
+  overflow-x: hidden;
+}
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px 15px;
+}
+
+#cover {
+  text-align: center;
+  cursor: pointer;
+  transition: 1s;
+}
+
+.heart {
+  font-size: 38px;
+  margin-bottom: 18px;
+  animation: beat 1.2s infinite;
+}
+
+@keyframes beat {
+  50% { transform: scale(1.2); }
+}
+
+.envelope {
+  position: relative;
+  width: 290px;
+  height: 190px;
+  background: #fffaf5;
+  margin: 25px auto;
+  border-radius: 5px;
+  box-shadow: 0 12px 35px #9d536044;
+}
+
+.envelope:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-left: 145px solid transparent;
+  border-right: 145px solid transparent;
+  border-top: 110px solid #e9aeba;
+  transform-origin: top;
+  transition: 1s;
+  z-index: 3;
+}
+
+.envelope:after {
+  content: "♥";
+  position: absolute;
+  top: 85px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #b65d75;
+  font-size: 35px;
+  z-index: 4;
+}
+
+.open .envelope:before {
+  transform: rotateX(180deg);
+}
+
+.tap {
+  font-size: 16px;
+  margin-top: 25px;
+  color: #94566a;
+}
+
+#invitation {
+  display: none;
+  width: 100%;
+  max-width: 470px;
+  text-align: center;
+  background: #fffaf6;
+  padding: 35px 22px;
+  border: 2px solid #e7b4bd;
+  border-radius: 12px;
+  box-shadow: 0 12px 40px #9d536044;
+  animation: appear 1.5s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.small-title {
+  font-size: 18px;
+  letter-spacing: 3px;
+  color: #b47786;
+  margin-bottom: 22px;
+}
+
+.names {
+  font-size: 38px;
+  color: #a54f68;
+  line-height: 1.5;
+  margin: 15px 0;
+}
+
+.names span {
+  color: #d59aa6;
+}
+
+.decor {
+  font-size: 28px;
+  margin: 20px;
+}
+
+.message {
+  font-size: 18px;
+  line-height: 1.8;
+  margin: 20px 0;
+}
+
+.date {
+  font-size: 27px;
+  color: #a54f68;
+  margin: 22px 0 12px;
+}
+
+.info {
+  font-size: 18px;
+  line-height: 2;
+}
+
+.hosts {
+  margin-top: 25px;
+  font-size: 19px;
+  color: #a54f68;
+}
+
+.footer {
+  margin-top: 25px;
+  font-style: italic;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.music-button {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  border: none;
+  border-radius: 50px;
+  padding: 12px 17px;
+  background: #b76b80;
+  color: white;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.flower {
+  position: fixed;
+  top: -30px;
+  font-size: 22px;
+  animation: fall linear infinite;
+  pointer-events: none;
+  z-index: 5;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+@media(max-width: 400px) {
+  .names { font-size: 32px; }
+  .message { font-size: 16px; }
+}
+</style>
+</head>
+
+<body>
+
+<button class="music-button" id="musicButton"
+onclick="toggleMusic()" style="display:none">
+♫ Музыка
+</button>
+
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+  <div id="cover" onclick="openInvitation()">
+
+    <div class="heart">♥</div>
+
+    <h2>Сизге өзгөчө чакыруу!</h2>
+
+    <div class="envelope"></div>
+
+    <p class="tap">♡ Конвертти ачуу үчүн басыңыз ♡</p>
+
+  </div>
+
+  <div id="invitation">
+
+    <div class="small-title">
+      ҮЙЛӨНҮҮ ТОЮНА ЧАКЫРУУ
+    </div>
+
+    <div class="decor">🌸 💕 🌸</div>
+
+    <div class="message">
+      Урматтуу коноктор!
+      <br><br>
+      Сиздерди биздин жашообуздагы
+      эң бактылуу күнгө арналган
+      үйлөнүү тоюбуздун кадырлуу
+      коногу болууга чакырабыз!
+    </div>
+
+    <div class="names">
+      АЙДАР
+      <br>
+      <span>♥</span>
+      <br>
+      ГҮЛНАЗ
+    </div>
+
+    <div class="decor">💐</div>
+
+    <div class="message">
+      Кубанычыбызды тең бөлүшүп,
+      ак тилегиңиздерди айтып,
+      тоюбуздун көркүн ачып
+      кетишиңиздерди каалайбыз!
+    </div>
+
+    <div class="date">
+      23-ДЕКАБРЬ
+    </div>
+
+    <div class="info">
+      🕒 Саат: 15:00
+      <br>
+      📍 Бишкек шаары
+      <br>
+      Ресторан «Ала ТОО»
+    </div>
+
+    <div class="hosts">
+      Той ээлери:
+      <br>
+      <b>Бакыт жана Гульжан</b>
+    </div>
+
+    <div class="decor">🌹 💖 🌹</div>
+
+    <div class="footer">
+      Сиздерди чыдамсыздык менен күтөбүз!
+      <br>
+      Ак тилек менен,
+      <br>
+      Айдар жана Гүлназ ❤️
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+const music = document.getElementById("music");
+const cover = document.getElementById("cover");
+const invitation = document.getElementById("invitation");
+const musicButton = document.getElementById("musicButton");
+
+function openInvitation() {
+
+  cover.classList.add("open");
+
+  setTimeout(() => {
+    cover.style.display = "none";
+    invitation.style.display = "block";
+    musicButton.style.display = "block";
+
+    music.play().catch(() => {
+      musicButton.innerText = "♫ Музыканы күйгүзүү";
+    });
+
+    createFlowers();
+
+  }, 1000);
+}
+
+function toggleMusic() {
+
+  if (music.paused) {
+    music.play();
+    musicButton.innerText = "♫ Музыка";
+  } else {
+    music.pause();
+    musicButton.innerText = "♫ Музыканы күйгүзүү";
+  }
+
+}
+
+function createFlowers() {
+
+  const flowers = ["🌸", "🌹", "💕", "✨"];
+
+  setInterval(() => {
+
+    const flower = document.createElement("div");
+
+    flower.className = "flower";
+    flower.innerText =
+      flowers[Math.floor(Math.random() * flowers.length)];
+
+    flower.style.left = Math.random() * 100 + "vw";
+    flower.style.animationDuration =
+      (4 + Math.random() * 5) + "s";
+
+    document.body.appendChild(flower);
+
+    setTimeout(() => flower.remove(), 9000);
+
+  }, 500);
+}
+</script>
+
+</body>
+</html>
